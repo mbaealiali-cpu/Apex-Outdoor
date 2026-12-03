@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;600&family=Special+Elite&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: #1a1c0f;
+  --color-foreground: #e8dfc8;
+  --color-card: #242618;
+  --color-card-foreground: #e8dfc8;
+  --color-primary: #c8a84b;
+  --color-primary-foreground: #1a1c0f;
+  --color-secondary: #3d4220;
+  --color-secondary-foreground: #e8dfc8;
+  --color-muted: #2e3118;
+  --color-muted-foreground: #9a9070;
+  --color-accent: #8b2e0a;
+  --color-accent-foreground: #e8dfc8;
+  --color-border: #3d4220;
+  --color-ring: #c8a84b;
+  --radius: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3d4220 #1a1c0f;
+}
+
+body {
+  background-color: #1a1c0f;
+  color: #e8dfc8;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
