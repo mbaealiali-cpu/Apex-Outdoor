@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import logoImg from '@/imports/PHOTO-2026-08-26-23-31-47.jpg';
-import yetiBootImg from '@/imports/yeti-av-cizmesi.jpg';
+import logoImg from './imports/PHOTO-2026-08-26-23-31-47.jpg';
+import yetiBootImg from './imports/yeti-av-cizmesi.jpg';
 
 const products = [
   {
@@ -60,39 +60,21 @@ const products = [
 ];
 
 const categories = [
-  { name: 'Ateşli Silahlar', icon: '🎯', count: 48 },
-  { name: 'Okçuluk', icon: '🏹', count: 32 },
-  { name: 'Optik', icon: '🔭', count: 25 },
   { name: 'Giyim', icon: '🧥', count: 67 },
-  { name: 'Bıçaklar', icon: '🗡️', count: 41 },
+  { name: 'Optik', icon: '🔭', count: 25 },
   { name: 'Aksesuarlar', icon: '🎒', count: 93 },
 ];
 
 const categoryShowcase = [
-  {
-    name: 'Ateşli Silahlar',
-    count: 48,
-    image: 'https://images.unsplash.com/photo-1644433583285-e24a227c48f7?w=900&h=900&fit=crop&auto=format',
-  },
-  {
-    name: 'Okçuluk',
-    count: 32,
-    image: 'https://images.unsplash.com/photo-1764526481731-0258f3ec9a53?w=900&h=900&fit=crop&auto=format',
-  },
-  {
-    name: 'Optik',
-    count: 25,
-    image: 'https://images.unsplash.com/photo-1770991894714-9513de87ffb1?w=900&h=900&fit=crop&auto=format',
-  },
   {
     name: 'Giyim',
     count: 67,
     image: yetiBootImg,
   },
   {
-    name: 'Bıçaklar',
-    count: 41,
-    image: 'https://images.unsplash.com/photo-1778748945696-3df5a243cc88?w=900&h=900&fit=crop&auto=format',
+    name: 'Optik',
+    count: 25,
+    image: 'https://images.unsplash.com/photo-1770991894714-9513de87ffb1?w=900&h=900&fit=crop&auto=format',
   },
   {
     name: 'Aksesuarlar',
