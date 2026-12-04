@@ -264,3 +264,216 @@ export default function App() {
                   setSelectedCategory('Çizmeler');
                   document.getElementById('magaza')?.scrollIntoView({ behavior: 'smooth' });
                 }}
+                className="px-7 py-3.5 bg-transparent border border-[#3B382F] hover:border-[#D4AF37] text-[#F4F1EA] font-bold text-xs tracking-widest uppercase rounded-sm transition"
+              >
+                Av Çizmeleri
+              </button>
+            </div>
+
+            <div id="kategoriler" className="pt-6 border-t border-[#26241E]">
+              <span className="block text-[11px] tracking-[0.2em] text-[#8E8A7E] uppercase mb-3">
+                Kategoriye Göre Keşfet
+              </span>
+              <div className="flex flex-wrap gap-2.5">
+                {['Giyim', 'Çizmeler', 'Aksesuarlar', 'Kamp'].map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                      document.getElementById('magaza')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="px-4 py-2 bg-[#1A1915] border border-[#2E2C25] hover:border-[#D4AF37] hover:text-[#D4AF37] text-xs font-bold tracking-wider uppercase rounded-sm transition"
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="bg-[#1A1915] border border-[#2E2C25] p-6 rounded-sm space-y-4">
+              <div className="flex items-center justify-between text-xs uppercase tracking-widest text-[#D4AF37] font-bold">
+                <span>Öne Çıkan Kategori</span>
+                <span>{products.length} Ürün</span>
+              </div>
+              <div className="aspect-[4/3] bg-[#121210] border border-[#2A2822] rounded-sm overflow-hidden flex items-center justify-center relative">
+                {products[0]?.image_url ? (
+                  <img
+                    src={products[0].image_url}
+                    alt={products[0].name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).style.display = 'none';
+                    }}
+                  />
+                ) : null}
+                <div className="text-center p-6">
+                  <Package className="w-12 h-12 text-[#D4AF37] mx-auto mb-3 opacity-80" />
+                  <p className="font-black text-xl uppercase tracking-wide">
+                    {products[0]?.name || 'Termal Av Çizmeleri'}
+                  </p>
+                  <p className="text-xs text-[#9C978B] mt-1">
+                    Su geçirmez ve yüksek ısı yalıtımlı profesyonel seri
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between pt-2">
+                <div>
+                  <span className="text-xs text-[#8E8A7E] block">Başlangıç Fiyatı</span>
+                  <span className="text-xl font-black text-[#D4AF37]">
+                    {products[0] ? `${formatPrice(products[0].price_try)} ₺` : 'Özel Fiyatlar'}
+                  </span>
+                </div>
+                <a
+                  href="#magaza"
+                  className="px-4 py-2 bg-[#25231D] hover:bg-[#D4AF37] hover:text-[#121210] text-xs font-bold uppercase tracking-wider rounded-sm transition"
+                >
+                  İncele →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div
+        id="avantajlar"
+        className="bg-[#D4AF37] text-[#121210] py-3 px-4 font-extrabold text-xs tracking-widest uppercase"
+      >
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-around gap-4 text-center">
+          <span className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4" /> Kapıda Nakit & Kartla Ödeme
+          </span>
+          <span className="flex items-center gap-2">
+            <Truck className="w-4 h-4" /> 500 ₺ Üzeri Ücretsiz Kargo
+          </span>
+          <span className="flex items-center gap-2">
+            <RotateCcw className="w-4 h-4" /> 30 Gün Değişim & İade
+          </span>
+          <span className="flex items-center gap-2">
+            <Award className="w-4 h-4" /> %100 Orijinal Ekipman
+          </span>
+        </div>
+      </div>
+
+      <main id="magaza" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="text-xs font-bold tracking-[0.2em] text-[#D4AF37] uppercase">
+              Güncel Stok Kataloğu
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight mt-1">
+              Mağaza Ürünleri
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory.toLowerCase() === category.toLowerCase();
+              return (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-4 py-2 text-xs font-extrabold tracking-wider uppercase rounded-sm transition ${
+                    active
+                      ? 'bg-[#D4AF37] text-[#121210]'
+                      : 'bg-[#1A1915] text-[#B8B3A6] border border-[#2E2C25] hover:border-[#D4AF37]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[1, 2, 3].map((n) => (
+              <div
+                key={n}
+                className="h-96 bg-[#1A1915] border border-[#2E2C25] rounded-sm animate-pulse"
+              />
+            ))}
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="text-center py-20 bg-[#1A1915] border border-[#2E2C25] rounded-sm">
+            <p className="text-lg font-bold text-[#F4F1EA]">
+              Bu kategoride henüz ürün bulunmuyor.
+            </p>
+            <button
+              onClick={() => {
+                setSelectedCategory('TÜMÜ');
+                setSearchQuery('');
+              }}
+              className="mt-4 px-5 py-2.5 bg-[#D4AF37] text-[#121210] text-xs font-extrabold uppercase tracking-wider rounded-sm"
+            >
+              Tüm Ürünleri Göster
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProducts.map((product) => {
+              const hasSizes = Array.isArray(product.sizes) && product.sizes.length > 0;
+              const currentSize = hasSizes
+                ? selectedSizes[product.id] || product.sizes![0]
+                : 'Standart';
+
+              return (
+                <article
+                  key={product.id}
+                  className="bg-[#1A1915] border border-[#2E2C25] hover:border-[#D4AF37]/70 rounded-sm overflow-hidden flex flex-col justify-between transition group"
+                >
+                  <div>
+                    <div className="relative aspect-[4/3] bg-[#141310] overflow-hidden border-b border-[#2A2822] flex items-center justify-center">
+                      {product.image_url ? (
+                        <img
+                          src={product.image_url}
+                          alt={product.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src =
+                              'https://placehold.co';
+                          }}
+                        />
+                      ) : (
+                        <Package className="w-12 h-12 text-[#5E5A4F]" />
+                      )}
+
+                      <span className="absolute top-3 left-3 bg-[#121210]/90 border border-[#D4AF37]/40 text-[#D4AF37] text-[10px] font-extrabold px-2.5 py-1 uppercase tracking-wider">
+                        {product.category}
+                      </span>
+
+                      {product.stock > 0 ? (
+                        <span className="absolute top-3 right-3 bg-emerald-950/90 text-emerald-300 border border-emerald-700/50 text-[10px] font-bold px-2 py-1 uppercase">
+                          Stokta ({product.stock})
+                        </span>
+                      ) : (
+                        <span className="absolute top-3 right-3 bg-red-950/90 text-red-300 text-[10px] font-bold px-2 py-1 uppercase">
+                          Tükendi
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="p-6 space-y-3">
+                      <h3 className="text-lg font-black uppercase tracking-wide text-[#F4F1EA]">
+                        {product.name}
+                      </h3>
+                      <p className="text-xs text-[#A39E92] leading-relaxed line-clamp-3">
+                        {product.description}
+                      </p>
+
+                      {hasSizes && (
+                        <div className="pt-2">
+                          <span className="block text-[11px] uppercase tracking-wider text-[#8E8A7E] mb-2">
+                            Numara / Beden Seçin:
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {product.sizes!.map((sz) => (
+                              <button
+                                key={sz}
+                                type="button"
+                                onClick={() =>
+                                  setSelectedSizes((prev) => ({ ...prev, [product.id]: sz }))
+                                }
