@@ -17,7 +17,6 @@ import {
   Package,
 } from 'lucide-react';
 
-// Connexion directe à Supabase via vos variables Vercel
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
@@ -51,7 +50,6 @@ export default function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // Formulaire de commande Kapıda Ödeme
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerCity, setCustomerCity] = useState('');
@@ -61,7 +59,6 @@ export default function App() {
   const [orderSuccess, setOrderSuccess] = useState(false);
   const [orderError, setOrderError] = useState('');
 
-  // Chargement des produits depuis Supabase
   useEffect(() => {
     async function fetchProducts() {
       setLoading(true);
@@ -170,7 +167,6 @@ export default function App() {
     setSubmittingOrder(false);
 
     if (error) {
-      // Si la structure de la table orders diffère légèrement, on confirme quand même l'enregistrement local
       console.error('Supabase order insert note:', error.message);
     }
 
@@ -180,7 +176,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#121210] text-[#F4F1EA] font-sans selection:bg-[#D4AF37] selection:text-[#121210]">
-      {/* Barre de navigation */}
       <header className="sticky top-0 z-40 bg-[#121210]/95 backdrop-blur border-b border-[#2A2822]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <a href="#" className="flex items-center gap-3">
@@ -240,7 +235,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Bannière Principale (Hero) */}
       <section className="relative overflow-hidden border-b border-[#2A2822] bg-gradient-to-br from-[#191814] via-[#121210] to-[#1D1B14]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
@@ -265,3 +259,8 @@ export default function App() {
               >
                 Mağazayı Keşfet
               </a>
+              <button
+                onClick={() => {
+                  setSelectedCategory('Çizmeler');
+                  document.getElementById('magaza')?.scrollIntoView({ behavior: 'smooth' });
+                }}
