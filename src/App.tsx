@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import logoImg from './imports/PHOTO-2026-08-26-23-31-47.jpg';
-import yetiBootImg from './imports/yeti-av-cizmesi.jpg';
+import logoImg from './imports/logo.jpg';
+import yetiBootImg from './imports/yeti_cizmesi.jpg';
 
 const products = [
   {
