@@ -477,3 +477,253 @@ export default function App() {
                                 onClick={() =>
                                   setSelectedSizes((prev) => ({ ...prev, [product.id]: sz }))
                                 }
+                                                      className={`px-2.5 py-1 text-xs font-bold rounded-sm border transition ${
+                                  currentSize === sz
+                                    ? 'bg-[#D4AF37] text-[#121210] border-[#D4AF37]'
+                                    : 'bg-[#121210] text-[#D8D3C8] border-[#2E2C25] hover:border-[#D4AF37]'
+                                }`}
+                              >
+                                {sz}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-3 border-t border-[#25231D] flex items-center justify-between gap-4">
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-wider text-[#8E8A7E]">
+                        Kapıda Ödeme Fiyatı
+                      </span>
+                      <span className="text-2xl font-black text-[#D4AF37]">
+                        {formatPrice(product.price_try)} ₺
+                      </span>
+                    </div>
+
+                    <button
+                      onClick={() => handleAddToCart(product)}
+                      disabled={product.stock <= 0}
+                      className="px-4 py-2.5 bg-[#D4AF37] hover:bg-[#E5C148] disabled:opacity-40 text-[#121210] font-extrabold text-xs tracking-wider uppercase rounded-sm transition"
+                    >
+                      Sepete Ekle
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </main>
+
+      <footer id="iletisim" className="border-t border-[#2A2822] bg-[#0E0E0C] py-12 px-4">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-[#8E8A7E]">
+          <div>
+            <span className="font-black text-[#F4F1EA] tracking-wider uppercase">
+              APEX AV OUTDOOR
+            </span>
+            <p className="mt-1">Türkiye geneli güvenli kapıda ödeme ile av ve kamp ekipmanları.</p>
+          </div>
+          <p>© 2026 Apex Av Outdoor. Tüm hakları saklıdır.</p>
+        </div>
+      </footer>
+
+      {isCartOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs">
+          <div className="w-full max-w-md bg-[#161512] border-l border-[#2E2C25] h-full flex flex-col justify-between overflow-y-auto">
+            <div className="p-6 border-b border-[#2A2822] flex items-center justify-between sticky top-0 bg-[#161512] z-10">
+              <div className="flex items-center gap-2.5">
+                <ShoppingBag className="w-5 h-5 text-[#D4AF37]" />
+                <h2 className="font-black uppercase tracking-wider text-base">
+                  Sepetim ({cartCount})
+                </h2>
+              </div>
+              <button
+                onClick={() => setIsCartOpen(false)}
+                className="p-1.5 text-[#9C978B] hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 flex-1 space-y-6">
+              {orderSuccess ? (
+                <div className="bg-emerald-950/50 border border-emerald-700/60 p-6 rounded-sm text-center space-y-3">
+                  <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
+                  <h3 className="text-lg font-black text-white uppercase">
+                    Siparişiniz Alındı!
+                  </h3>
+                  <p className="text-xs text-emerald-200 leading-relaxed">
+                    Teşekkür ederiz <strong>{customerName}</strong>. Kapıda ödeme siparişiniz
+                    onaylandı ve en kısa sürede kargoya verilecektir.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setOrderSuccess(false);
+                      setIsCartOpen(false);
+                    }}
+                    className="mt-2 px-5 py-2.5 bg-[#D4AF37] text-[#121210] text-xs font-extrabold uppercase tracking-wider rounded-sm"
+                  >
+                    Alışverişe Devam Et
+                  </button>
+                </div>
+              ) : cart.length === 0 ? (
+                <div className="text-center py-16 text-[#8E8A7E]">
+                  <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-40" />
+                  <p className="text-sm font-semibold">Sepetiniz şu anda boş.</p>
+                </div>
+              ) : (
+                <>
+                  <div className="space-y-4">
+                    {cart.map((item, index) => (
+                      <div
+                        key={`${item.product.id}-${item.size}`}
+                        className="flex items-center justify-between gap-3 bg-[#1E1D18] border border-[#2E2C25] p-3.5 rounded-sm"
+                      >
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-bold text-sm text-[#F4F1EA] truncate">
+                            {item.product.name}
+                          </h4>
+                          <p className="text-xs text-[#9C978B]">
+                            Numara/Beden: <strong className="text-[#D4AF37]">{item.size}</strong>
+                          </p>
+                          <p className="text-sm font-black text-[#D4AF37] mt-1">
+                            {formatPrice(item.product.price_try * item.quantity)} ₺
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 bg-[#121210] border border-[#2E2C25] rounded-sm px-2 py-1">
+                          <button
+                            onClick={() => updateQuantity(index, -1)}
+                            className="p-1 text-[#B8B3A6] hover:text-white"
+                          >
+                            <Minus className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="text-xs font-bold w-5 text-center">{item.quantity}</span>
+                          <button
+                            onClick={() => updateQuantity(index, 1)}
+                            className="p-1 text-[#B8B3A6] hover:text-white"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="bg-[#1E1D18] border border-[#2E2C25] p-4 rounded-sm space-y-2 text-xs">
+                    <div className="flex justify-between text-[#B8B3A6]">
+                      <span>Ara Toplam</span>
+                      <span>{formatPrice(subtotal)} ₺</span>
+                    </div>
+                    <div className="flex justify-between text-[#B8B3A6]">
+                      <span>Kargo Ücreti</span>
+                      <span>{shippingCost === 0 ? 'ÜCRETSİZ' : `${shippingCost} ₺`}</span>
+                    </div>
+                    <div className="flex justify-between text-base font-black text-[#D4AF37] pt-2 border-t border-[#2E2C25]">
+                      <span>Toplam (Kapıda Ödeme)</span>
+                      <span>{formatPrice(totalAmount)} ₺</span>
+                    </div>
+                  </div>
+
+                  <form onSubmit={handlePlaceOrder} className="space-y-3.5 pt-2">
+                    <h3 className="text-xs font-black uppercase tracking-widest text-[#D4AF37]">
+                      Kapıda Ödeme Teslimat Bilgileri
+                    </h3>
+
+                    {orderError && (
+                      <div className="p-3 bg-red-950/70 border border-red-700 text-red-200 text-xs rounded-sm">
+                        {orderError}
+                      </div>
+                    )}
+
+                    <div className="relative">
+                      <User className="w-4 h-4 text-[#8E8A7E] absolute left-3 top-3" />
+                      <input
+                        type="text"
+                        required
+                        value={customerName}
+                        onChange={(e) => setCustomerName(e.target.value)}
+                        placeholder="Adınız ve Soyadınız *"
+                        className="w-full bg-[#121210] border border-[#2E2C25] focus:border-[#D4AF37] rounded-sm pl-9 pr-3 py-2.5 text-xs text-white outline-none"
+                      />
+                    </div>
+
+                    <div className="relative">
+                      <Phone className="w-4 h-4 text-[#8E8A7E] absolute left-3 top-3" />
+                      <input
+                        type="tel"
+                        required
+                        value={customerPhone}
+                        onChange={(e) => setCustomerPhone(e.target.value)}
+                        placeholder="Telefon Numaranız (05XX...) *"
+                        className="w-full bg-[#121210] border border-[#2E2C25] focus:border-[#D4AF37] rounded-sm pl-9 pr-3 py-2.5 text-xs text-white outline-none"
+                      />
+                    </div>
+
+                    <div className="relative">
+                      <MapPin className="w-4 h-4 text-[#8E8A7E] absolute left-3 top-3" />
+                      <input
+                        type="text"
+                        required
+                        value={customerCity}
+                        onChange={(e) => setCustomerCity(e.target.value)}
+                        placeholder="İl / İlçe *"
+                        className="w-full bg-[#121210] border border-[#2E2C25] focus:border-[#D4AF37] rounded-sm pl-9 pr-3 py-2.5 text-xs text-white outline-none"
+                      />
+                    </div>
+
+                    <textarea
+                      required
+                      rows={3}
+                      value={customerAddress}
+                      onChange={(e) => setCustomerAddress(e.target.value)}
+                      placeholder="Açık Teslimat Adresiniz (Mahalle, Sokak, Bina No) *"
+                      className="w-full bg-[#121210] border border-[#2E2C25] focus:border-[#D4AF37] rounded-sm p-3 text-xs text-white outline-none"
+                    />
+
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod('kapida_nakit')}
+                        className={`py-2.5 px-3 text-xs font-bold rounded-sm border text-center transition ${
+                          paymentMethod === 'kapida_nakit'
+                            ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#D4AF37]'
+                            : 'bg-[#121210] border-[#2E2C25] text-[#9C978B]'
+                        }`}
+                      >
+                        Kapıda Nakit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod('kapida_kart')}
+                        className={`py-2.5 px-3 text-xs font-bold rounded-sm border text-center transition ${
+                          paymentMethod === 'kapida_kart'
+                            ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#D4AF37]'
+                            : 'bg-[#121210] border-[#2E2C25] text-[#9C978B]'
+                        }`}
+                      >
+                        Kapıda Kredi Kartı
+                      </button>
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={submittingOrder}
+                      className="w-full py-3.5 bg-[#D4AF37] hover:bg-[#E5C148] text-[#121210] font-black text-xs tracking-widest uppercase rounded-sm transition"
+                    >
+                      {submittingOrder
+                        ? 'Sipariş Gönderiliyor...'
+                        : `Kapıda Ödeme ile Siparişi Tamamla (${formatPrice(totalAmount)} ₺)`}
+                    </button>
+                  </form>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
